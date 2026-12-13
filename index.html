@@ -14,11 +14,12 @@
                     
                 <div style="display: flex; align-items: center;">
                     <p>\(\mu =\)</p>
-                    <p id="value">0.1</p>
+                    <p id="value">0</p>
                     <p></p>
-                    <input type="range" id="slider" min="-1" max="3" value="0.1" step="0.1">
+                    <input type="range" id="slider" min="-1" max="1" value="0" step="0.1">
                 </div>
 
+                <p style="line-height: 1.2;">右図は横軸に\(x\)、縦軸に\(\frac{dx}{dt}\)をとったグラフ。</p>
                 <p style="line-height: 1.2;">この方程式の解の振る舞いは\(\mu\)によって変わる。<br>\(\mu < 0\) のとき中心に引き込まれ、<br>\(\mu \ge 0\) のとき閉じた軌道を描く。</p>
                     
                 <p style="line-height: 1.2;">このような周期解が生じるような変化のことを<br><strong>ホップ分岐</strong> (hopf bifurcation) と呼び、</p>

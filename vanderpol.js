@@ -26,8 +26,14 @@ function draw() {
     x += (y - mu*(((x**3)/3)-x)) * step
     y += (-x) * step
 
-    ctx.arc(x * scale + x_origin, y * scale + y_origin, 0, 0, Math.PI * 2);
+    const v = y - mu*(((x**3)/3)-x);
+    ctx.arc(x * scale + x_origin, -v * scale + y_origin, 0, 0, Math.PI * 2);
     ctx.stroke();
+
+    const dot = new Path2D();
+    dot.arc(x * scale + x_origin, -v * scale + y_origin, 5, 0, Math.PI * 2);
+    ctx.fillStyle = "black";
+    ctx.fill(dot);
 
     requestAnimationFrame(draw);
 }
