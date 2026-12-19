@@ -1,42 +1,66 @@
 <html>
-    <head>
-        <title>モデルのギャラリー</title>
-        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    </head>
-    <body>
-        <h2>モデルのギャラリー</h2>
-        <div style="display: flex;">
-            <div style="text-align: left; padding-left: 10px;">
-                <h3>van der Pol方程式</h3>
-                \[
-                \frac{d^2x}{dt^2} - \mu (1 - x^2) \frac{dx}{dt} + x = 0
-                \]
-                    
-                <div style="display: flex; align-items: center;">
-                    <p>\(\mu =\)</p>
-                    <p id="value">0</p>
-                    <p></p>
-                    <input type="range" id="slider" min="-1" max="1" value="0" step="0.1">
-                </div>
 
-                <p style="line-height: 1.2;">右図は横軸に\(x\)、縦軸に\(\frac{dx}{dt}\)をとったグラフ。 </p>
-                <p style="line-height: 1.2;">この方程式の解の振る舞いは\(\mu\)によって変わる。<br>\(\mu < 0\) のとき中心に引き込まれ、<br>\(\mu \ge 0\) のとき閉じた軌道を描く。</p>
-                    
-                <p style="line-height: 1.2;">このような周期解が生じるような変化のことを<br><strong>ホップ分岐</strong> (hopf bifurcation) と呼び、<br>このとき生じた周期軌道のことを<br><strong>リミットサイクル</strong> (limit cycle) と呼ぶ。</p>
-                <p style="line-height: 1.2;">リミットサイクルはサーカディアンリズムのような<br>自励振動現象の数理モデルとなり得る。</p>
-        
+<head>
+    <title>モデルのギャラリー</title>
+    <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* slider setting (back) */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 200px;
+            height: 5px;
+            background: #EEE;
+            outline: none;
+        }
+
+        /* slider setting (front) */
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 5px;
+            height: 10px;
+            background: #888;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <!--models-->
+    <div style="display: flex; align-items: center; margin-left: 50px; margin-top: 50px;">
+        <!--van der Pol oscillator-->
+        <div style="display: inline-block;">
+            <!--coordinates-->
+            <canvas id="canvas" width="300" height="300" style="background: #EEE;"></canvas>
+
+            <!--equation-->
+            \[ \frac{d^2x}{dt^2} - \mu (1 - x^2) \frac{dx}{dt} + x = 0 \]
+
+            <!--parameter-->
+            <div style="display: flex; align-items: center; justify-content: center;">
+                <p style="width: 1em;">\(\mu \)</p>
+                <input type="range" id="slider" min="-1" max="1" value="0" step="0.1">
+                <p id="value" style="width: 1em; margin-left: 10px;">0</p>
             </div>
-            <canvas id="canvas" width="400" height="400"></canvas>  
+
+            <!--discription-->
+            <p style="color: #888; font-size: 10px; text-align: right;">ファン・デル・ポール方程式</p>
+
+            <!--source-->
+            <script src="vanderpol.js"></script>
         </div>
 
-        <script src="vanderpol.js"></script>
-        
+        <!--another model-->
 
-        
-        <a href="diary/index.html" style="text-decoration: none; color: #000;">--</a>
-        <br>
-        <a>©︎</a>
-        <a href="CV/index.html" style="text-decoration: none; color: #000;">三森康平</a>
-        
-    </body>
+    </div>
+</body>
+
+<footer style="position: fixed; bottom: 10px;  width: 100%; text-align: center;">
+    <!--copyright-->
+    <div style="display: flex; align-items: center;  justify-content: center;">
+        <a href="diary/index.html" style="text-decoration: none; color: #888;">©︎</a>
+        <a href="CV/index.html" style="text-decoration: none; color: #888; font-size: 10px;">2026 三森康平</a>
+    </div>
+</footer>
+
 </html>
